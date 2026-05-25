@@ -1,5 +1,6 @@
 from flask import Flask, render_template, request, redirect, url_for, session
 import sqlite3
+import os
 
 app = Flask(__name__)
 app.secret_key = "supersecretkey"
@@ -77,35 +78,26 @@ def register():
 
     return render_template("register.html")
 
-# ---------------- LOGIN (FIXED + DEBUG) ----------------
+# ---------------- LOGIN ----------------
 @app.route("/login", methods=["GET", "POST"])
 def login():
     if request.method == "POST":
-        username = request.form.get("username").strip()
-        password = request.form.get("password").strip()
+        username = request.form.get("username")
+        password = request.form.get("password")
 
         conn = sqlite3.connect("tasks.db")
         c = conn.cursor()
 
-        # 🔍 DEBUG 1: tüm users
-        c.execute("SELECT * FROM users")
-        all_users = c.fetchall()
-        print("ALL USERS:", all_users)
-
-        # 🔍 DEBUG 2: login denemesi
         c.execute("SELECT * FROM users WHERE username=? AND password=?",
                   (username, password))
         user = c.fetchone()
-
         conn.close()
 
-        print("LOGIN RESULT:", user)
-
-        if user is not None:
+        if user:
             session["user_id"] = user[0]
             return redirect(url_for("home"))
 
-        return "Login failed ❌ (user bulunamadı)"
+        return "Login failed ❌"
 
     return render_template("login.html")
 
@@ -176,6 +168,7 @@ def delete(id):
 
     return redirect(url_for("home"))
 
-# ---------------- RUN ----------------
+# ---------------- RUN (RENDER FIX) ----------------
 if __name__ == "__main__":
-    app.run(debug=True)
+    port = int(os.environ.get("PORT", 10000))
+    app.run(host="0.0.0.0", port=port)
