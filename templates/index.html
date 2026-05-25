@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- NAVBAR -->
+    <div class="navbar">
+        <h2>🚀 Task Manager</h2>
+        <a href="/logout" class="logout">Logout</a>
+    </div>
+
+    <!-- FILTERS -->
+    <div class="filters">
+        <a href="/?filter=all" class="{% if filter_type == 'all' %}active{% endif %}">All</a>
+        <a href="/?filter=active" class="{% if filter_type == 'active' %}active{% endif %}">Active</a>
+        <a href="/?filter=done" class="{% if filter_type == 'done' %}active{% endif %}">Done</a>
+    </div>
+
+    <!-- ADD TASK -->
+    <form action="/add" method="POST">
+        <input type="text" name="task" placeholder="Yeni görev ekle..." required>
+        <button type="submit">Ekle</button>
+    </form>
+
+    <!-- EMPTY STATE -->
+    {% if tasks|length == 0 %}
+        <div class="empty">
+            🎯 Henüz task yok. İlk görevi ekle!
+        </div>
+    {% endif %}
+
+    <!-- TASK LIST -->
+    <ul>
+        {% for task in tasks %}
+        <li class="{% if task[3] == 1 %}done{% endif %}">
+
+            <!-- LEFT SIDE -->
+            <div class="left">
+                <a href="/toggle/{{ task[0] }}">✔</a>
+                <span>{{ task[2] }}</span>
+            </div>
+
+            <!-- ACTIONS -->
+            <div class="actions">
+
+                <!-- EDIT FIX (POST FORM) -->
+                <form action="/edit/{{ task[0] }}" method="POST" style="display:inline;">
+                    <input type="text" name="task" placeholder="edit..." required>
+                    <button type="submit">✏️</button>
+                </form>
+
+                <a href="/delete/{{ task[0] }}" class="delete">❌</a>
+            </div>
+
+        </li>
+        {% endfor %}
+    </ul>
+
+</div>
+
+</body>
+</html>

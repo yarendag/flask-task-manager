@@ -1,0 +1,136 @@
+body {
+    font-family: Arial;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* MAIN CARD */
+.container {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    width: 500px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.logout {
+    background: red;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.logout:hover {
+    transform: scale(1.05);
+}
+
+/* FILTERS */
+.filters {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.filters a {
+    text-decoration: none;
+    padding: 6px 12px;
+    background: #eee;
+    border-radius: 8px;
+    color: black;
+    transition: 0.2s;
+}
+
+.filters a:hover {
+    background: #4CAF50;
+    color: white;
+    transform: scale(1.05);
+}
+
+.filters a.active {
+    background: #4CAF50;
+    color: white;
+}
+
+/* FORM */
+form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+input {
+    flex: 1;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+button {
+    padding: 10px 15px;
+    background: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+/* TASKS */
+ul {
+    padding: 0;
+}
+
+li {
+    list-style: none;
+    background: #f4f4f4;
+    margin-top: 10px;
+    padding: 10px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: 0.2s;
+}
+
+li:hover {
+    transform: scale(1.02);
+}
+
+.done span {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+.left {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.actions a {
+    margin-left: 8px;
+}
+
+/* EMPTY STATE */
+.empty {
+    text-align: center;
+    padding: 15px;
+    color: gray;
+}
